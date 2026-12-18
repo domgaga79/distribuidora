@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__ . '/../includes/layout.php';
+require_role(['admin','caixa','financeiro']);
+$pdo=db();$cash=current_open_cash(); if(!$cash){flash('warning','Nenhum caixa aberto para fechar.');redirect('caixa.php');}
+$st=$pdo->prepare('SELECT COALESCE(SUM(valor),0) FROM caixa_movimentacoes WHERE caixa_id=?');$st->execute([(int)$cash['id']]);$saldo=(float)$st->fetchColumn();
+$resumo=fetch_options('SELECT forma_pagamento, SUM(valor) total FROM caixa_movimentacoes WHERE caixa_id=? GROUP BY forma_pagamento',[(int)$cash['id']]);
+if(method_post()){verify_csrf();$valorInformado=decimal_br_to_float($_POST['valor_fechamento']??0);$obs=trim($_POST['observacoes']??'');$dif=$valorInformado-$saldo;$pdo->prepare('UPDATE caixas SET usuario_fechamento_id=?, valor_previsto=?, valor_fechamento=?, diferenca=?, observacoes=?, status="fechado", fechado_em=NOW() WHERE id=?')->execute([(int)user()['id'],$saldo,$valorInformado,$dif,$obs,(int)$cash['id']]);flash('success','Caixa fechado com sucesso.');redirect('imprimir_fechamento.php?id='.(int)$cash['id']);}
+layout_start('Fechar caixa'); page_header('Fechar caixa','Confira o valor previsto antes de concluir.');
+?>
+<div class="row g-3"><div class="col-lg-5"><div class="cardx"><div class="cardx-header"><strong>Conferência</strong></div><div class="cardx-body"><div class="metric mb-3"><span>Valor previsto</span><strong><?= money($saldo) ?></strong><small>conforme movimentos registrados</small></div><form method="post"><?= csrf_field() ?><label class="form-label">Valor contado no fechamento</label><input class="form-control mb-2" name="valor_fechamento" value="<?= number_format($saldo,2,',','.') ?>" required><label class="form-label">Observações</label><textarea class="form-control mb-3" name="observacoes" rows="3"></textarea><button class="btn btn-brand w-100" data-confirm="Fechar caixa agora?">Confirmar fechamento</button></form></div></div></div><div class="col-lg-7"><div class="cardx"><div class="cardx-header"><strong>Resumo</strong></div><div class="cardx-body"><?php foreach($resumo as $r):?><div class="d-flex justify-content-between border-bottom py-2"><span><?= e($r['forma_pagamento']) ?></span><strong><?= money($r['total']) ?></strong></div><?php endforeach;?></div></div></div></div>
+<?php layout_end(); ?>
