@@ -1,5 +1,9 @@
 # Distribuidora Express
 
+**Site do projeto:** [distribuidora.bacuridigital.com](https://distribuidora.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
+
+> **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
+
 Sistema web completo para controle de distribuidora de bebidas em PHP + MySQL.
 
 ## Módulos incluídos
@@ -20,39 +24,17 @@ Sistema web completo para controle de distribuidora de bebidas em PHP + MySQL.
 - Relatórios financeiros e operacionais
 - Endpoints JSON básicos em `public/api`
 
-## Instalação
+## Instalação no ambiente de teste
 
-1. Crie o banco no MySQL/MariaDB ou importe diretamente o arquivo:
-
-```sql
-source database.sql;
-```
-
-2. Edite `includes/config.php` com os dados do banco:
-
-```php
-const DB_HOST = 'localhost';
-const DB_NAME = 'bacuridi_distribuidora';
-const DB_USER = 'seu_usuario';
-const DB_PASS = 'sua_senha';
-```
-
-3. Envie os arquivos para o servidor. O ideal é apontar o domínio/subdomínio para a pasta `public`.
-
-4. Acesse:
-
-```text
-/public/login.php
-```
+1. Prepare um ambiente PHP e MySQL/MariaDB compatível com os requisitos do projeto.
+2. Crie um banco vazio exclusivamente para teste e revise [database/schema.sql](database/schema.sql) antes de importá-lo. O arquivo contém estrutura selecionada; ajustes e dados iniciais podem ser necessários.
+3. Copie `includes/config.example.php` para `includes/config.php` e configure as credenciais localmente. Não comite o arquivo de configuração real.
+4. Configure a raiz pública conforme a estrutura da aplicação e valide autenticação, permissões e os módulos antes de qualquer implantação.
+5. Crie os usuários iniciais por um procedimento administrativo seguro; não reutilize credenciais de demonstração.
 
 ## Acesso inicial
 
-```text
-E-mail: admin@bacuridigital.com
-Senha: 123456
-```
-
-Troque a senha após o primeiro acesso em **Usuários**.
+A importação não inclui contas pré-configuradas nem dados iniciais de produção. Crie usuários autorizados no ambiente de teste e defina senhas próprias.
 
 ## Observações de produção
 
@@ -93,5 +75,5 @@ public/
   relatorios.php
   usuarios.php
   configuracoes.php
-database.sql
+database/schema.sql
 ```
