@@ -98,14 +98,22 @@ O workflow de autenticação permite gerar novas capturas pela opção **Run wor
 
 ## Telas do sistema
 
-Capturas reais do sistema em homologação, com banco descartável e sem dados de clientes. A tela de acesso abaixo mostra o modo normal (sem preenchimento automático).
+Capturas reais geradas em homologação isolada, com registros inteiramente fictícios. O login de demonstração é preenchido automaticamente somente quando o modo de teste está habilitado.
 
 ### Painel principal
 
-![Painel — distribuidora](docs/screenshots/dashboard.jpg)
+![Painel principal — distribuidora](docs/screenshots/dashboard.jpg)
 
-### Tela de login
+### Cadastro e gestão de clientes
 
-![Login — distribuidora](docs/screenshots/login.jpg)
+![Cadastro e gestão de clientes — distribuidora](docs/screenshots/clientes.jpg)
 
-[Execução que gerou as imagens](https://github.com/domgaga79/distribuidora/actions/runs/50482367116).
+### Produtos e estoque
+
+![Produtos e estoque — distribuidora](docs/screenshots/produtos.jpg)
+
+### Acesso de demonstração
+
+![Acesso de demonstração — distribuidora](docs/screenshots/login.jpg)
+
+[Execução que gerou as capturas](https://github.com/domgaga79/distribuidora/actions/runs/50483243915).
