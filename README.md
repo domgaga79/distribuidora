@@ -1,5 +1,7 @@
 # Distribuidora Express
 
+[![PHP 8.4 — sintaxe](https://github.com/domgaga79/distribuidora/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/distribuidora/actions/workflows/php-lint.yml)
+
 **Site do projeto:** [distribuidora.bacuridigital.com](https://distribuidora.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
 
 > **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
@@ -77,3 +79,7 @@ public/
   configuracoes.php
 database/schema.sql
 ```
+
+## Validação automatizada
+
+O GitHub Actions verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Essa checagem não executa a aplicação, não acessa banco de dados e não realiza deploy. A instalação e os fluxos de negócio precisam de homologação separada.
